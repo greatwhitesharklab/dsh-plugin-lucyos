@@ -1,5 +1,7 @@
 # LucyOS
 
+English | [简体中文](./README.zh-CN.md)
+
 > An AI-native organization OS: run your company as a governed agent organization —
 > the ledger is the only truth, process is data, and the measure of completeness
 > is how few human interventions it needs.
