@@ -1,7 +1,5 @@
 # LucyOS
 
-English | [简体中文](./README.zh-CN.md)
-
 > An AI-native organization OS: run your company as a governed agent organization —
 > the ledger is the only truth, process is data, and the measure of completeness
 > is how few human interventions it needs.
@@ -63,6 +61,19 @@ they become the model's training corpus.
   everything else is a view
 - UI binds to state, not instances: entries survive session rotation
 
+### 3. Everything is Resource (EIR)
+
+> Everything is a resource: make it visible first, then talk about scheduling.
+
+- Every consumable goes into one ledger: model concurrency, build slots, SIT
+  locks, release windows, worktrees, time, human attention — all as leases
+- Levels are queryable: one table answers "how many running, how many free,
+  who holds what"
+- Can't acquire → don't block or preempt: return the holder / queue position
+  / ETA, and wait for the next free unit
+- Resources unify as leases, preserving human rights and autonomy: machines
+  can only book and queue — they can't take someone's slot
+
 ### 4. Human in the Loop (HITL)
 
 > Humans hold the gates; machines handle facts. Machines never make
@@ -78,25 +89,11 @@ they become the model's training corpus.
   skipped — into the ledger
 - Failure doesn't self-spin: repeated failure → suspend + escalate to a human
 
-### 3. Everything is Resource (EIR)
-
-> Everything is a resource: make it visible first, then talk about scheduling.
-
-- Every consumable goes into one ledger: model concurrency, build slots, SIT
-  locks, release windows, worktrees, time, human attention — all as leases
-- Levels are queryable: one table answers "how many running, how many free,
-  who holds what"
-- Can't acquire → don't block or preempt: return the holder / queue position
-  / ETA, and wait for the next free unit
-- Resources unify as leases, preserving human rights and autonomy: machines
-  can only book and queue — they can't take someone's slot
-
 ### 5. Value before Action (VbA)
 
 > Can do ≠ should do. Doing nothing is a legitimate decision.
 
-- Deterministic delivery systems judge by a simple test — $J = E[\Delta V] - C - R$
-  (value delivered, minus cost, minus risk): no vanity
+- Deterministic delivery systems judge by J = E[ΔV] − C − R: no vanity
   metrics, no chasing task counts or token burn; the formula is a design
   abstraction — the concrete definition of value (knowledge accrual,
   exploratory payoff, human experience) is case-by-case
@@ -108,7 +105,3 @@ they become the model's training corpus.
 ## Status
 
 Manifesto phase. Code arrives progressively from the beta plugin.
-
----
-
-[![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
