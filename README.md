@@ -95,10 +95,11 @@ they become the model's training corpus.
 
 > Can do ≠ should do. Doing nothing is a legitimate decision.
 
-- Deterministic delivery systems judge by J = E[ΔV] − C − R: no vanity
-  metrics, no chasing task counts or token burn; the formula is a design
-  abstraction — the concrete definition of value (knowledge accrual,
-  exploratory payoff, human experience) is case-by-case
+- Deterministic delivery systems judge by $J = E[\Delta V] - C - R$ — the
+  value delivered, minus cost, minus risk. No vanity metrics, no chasing
+  task counts or token burn; the formula is a design abstraction — the
+  concrete definition of value (knowledge accrual, exploratory payoff, human
+  experience) is case-by-case.
 - Exploratory / research systems run separately: purposeless, failed,
   unexplainable-value actions are allowed — emergence, serendipity, and
   repurposing often come from what "looked useless at the time"; failure is
