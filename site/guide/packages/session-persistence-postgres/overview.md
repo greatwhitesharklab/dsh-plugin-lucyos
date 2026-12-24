@@ -26,7 +26,7 @@ Choose the `./query` backend together with it when the official SQLite search be
 
 ## Compatibility
 
-- **DeepSeek Harness:** dual-track. The four `@deepseek-ai/*` session peers are declared as `peerDependencies` with ranges `^0.3.0-rc.2 || ^0.4.0-alpha.1` (verified against both the 0.3.0-rc.2 seam and the DSH 0.4 deletion/continuation-fork seam); `@deepseek-ai/cordis` accepts `~4.2.0 || ~4.2.2-alpha.3`. The peers must be supplied by the host profile — the same module instance as the harness — not installed as copies.
+- **DeepSeek Harness:** dual-track. The three `@deepseek-ai/*` session peers (`@deepseek-ai/dsh-session`, `@deepseek-ai/dsh-session-persistence`, `@deepseek-ai/dsh-session-query`) are declared as `peerDependencies` with ranges `^0.3.0-rc.2 || ^0.4.0-alpha.1` (verified against both the 0.3.0-rc.2 seam and the DSH 0.4 deletion/continuation-fork seam); `@deepseek-ai/cordis` is the fourth peer and accepts `~4.2.0 || ~4.2.2-alpha.3`. The peers must be supplied by the host profile — the same module instance as the harness — not installed as copies.
 - **Node:** `>= 22.13.0` (`engines` field). The search token oracle needs `node:sqlite` with FTS5 `fts5vocab`, usable from 22.13 — the often-quoted 22.5 floor is wrong for this usage.
 - **PostgreSQL:** a real PostgreSQL server; the provider creates its schema with a transactional migration on first mount.
 

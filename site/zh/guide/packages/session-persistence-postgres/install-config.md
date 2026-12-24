@@ -2,7 +2,7 @@
 
 挂载本 provider 是运维者的显式动作：本包自身绝不触碰运行中的 profile。两个入口都从插件 config 读取 PostgreSQL 连接。
 
-## Minimal configuration
+## 最小配置
 
 在 profile patch 或 `--patch` overlay 里禁用默认持久化 provider，插入本包。需要 PG 原生检索时，禁用官方检索行并插入 `./query` 入口：
 

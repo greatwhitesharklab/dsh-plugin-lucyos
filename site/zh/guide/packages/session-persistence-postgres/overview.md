@@ -26,7 +26,7 @@
 
 ## 兼容性
 
-- **DeepSeek Harness：** 双轨。四个 `@deepseek-ai/*` session peer 以 `peerDependencies` 声明，范围 `^0.3.0-rc.2 || ^0.4.0-alpha.1`（对 0.3.0-rc.2 seam 与 DSH 0.4 的删除 / continuation-fork seam 都做过验证）；`@deepseek-ai/cordis` 接受 `~4.2.0 || ~4.2.2-alpha.3`。peer 必须由宿主 profile 提供——与 harness 同一模块实例——不能装成拷贝。
+- **DeepSeek Harness：** 双轨。三个 `@deepseek-ai/*` session peer（`@deepseek-ai/dsh-session`、`@deepseek-ai/dsh-session-persistence`、`@deepseek-ai/dsh-session-query`）以 `peerDependencies` 声明，范围 `^0.3.0-rc.2 || ^0.4.0-alpha.1`（对 0.3.0-rc.2 seam 与 DSH 0.4 的删除 / continuation-fork seam 都做过验证）；`@deepseek-ai/cordis` 是第四个 peer，接受 `~4.2.0 || ~4.2.2-alpha.3`。peer 必须由宿主 profile 提供——与 harness 同一模块实例——不能装成拷贝。
 - **Node：** `>= 22.13.0`（`engines` 字段）。检索 token oracle 需要 `node:sqlite` 的 FTS5 `fts5vocab`，22.13 起可用——常被引用的 22.5 下限对本用途是错的。
 - **PostgreSQL：** 真实的 PostgreSQL 服务器；provider 首次挂载时由事务性迁移创建 schema。
 
