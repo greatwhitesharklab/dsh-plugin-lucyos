@@ -40,7 +40,7 @@ export { resolveQueryConfig, QUERY_DEFAULTS }
 export const Config = {
   ['~standard']: {
     version: 1,
-    vendor: 'nova2770',
+    vendor: 'greatwhitesharklab',
     validate(value) {
       try {
         return { value: resolveQueryConfig(value ?? {}) }

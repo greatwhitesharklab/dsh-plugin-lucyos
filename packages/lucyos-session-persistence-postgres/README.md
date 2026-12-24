@@ -419,12 +419,14 @@ These limits define where this package's guarantees stop. They are current
 package constraints, not a task backlog.
 
 - **Peer installation friction with npm** — installing this package
-  standalone with a plain `npm install` can fail with npm `ERESOLVE` while it
-  reconciles the dual prerelease peer ranges against a DSH 0.4 prerelease
-  host; use `npm install --force` (or `--legacy-peer-deps`), or install into
-  a curated closure where the host profile's `node_modules` already provides
-  the `@deepseek-ai/*` peers — the intended deployment shape, and how the
-  integration test installs the package.
+  standalone with a plain `npm install` fails with npm `ERESOLVE`: the 0.4
+  transitive peer ranges conflict during resolution. The ways past it:
+  `npm install --force`, upgrading the devDependencies across the whole tree,
+  or installing into an explicit curated closure where the host profile's
+  `node_modules` already provides the `@deepseek-ai/*` peers — the intended
+  deployment shape, and how the integration test installs the package.
+  `--legacy-peer-deps` is not a workaround: it skips peer installation, so a
+  fresh clone followed by `npm test` fails with `ERR_MODULE_NOT_FOUND`.
 - **Fork prefix wait is bounded, not indefinite** — the DSH 0.4 continuation
   fork waits at most 5 s for the parent to persist through `endSeq`; a parent
   that never reaches it fails the fork with `SESSION_FORK_PREFIX_NOT_PERSISTED`

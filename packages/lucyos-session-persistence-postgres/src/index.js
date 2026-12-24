@@ -42,7 +42,7 @@ export { resolveConfig } from './config.js'
 export const Config = {
   ['~standard']: {
     version: 1,
-    vendor: 'nova2770',
+    vendor: 'greatwhitesharklab',
     validate(value) {
       try {
         return { value: resolveConfig(value ?? {}) }

@@ -357,11 +357,12 @@ loop 可以复用 provider 缓存。
 
 这些限制定义本包保证的边界。它们是当前的包约束，不是任务清单。
 
-- **npm 的 peer 安装摩擦**——把本包独立地用普通 `npm install` 安装时，npm
-  在双 prerelease peer 范围与 DSH 0.4 prerelease 宿主之间调和可能报
-  `ERESOLVE`；用 `npm install --force`（或 `--legacy-peer-deps`），或装进
-  一个「宿主 profile 的 `node_modules` 已提供 `@deepseek-ai/*` peer」的策
-  划闭包——这是预期的部署形态，集成测试也是这么装的。
+- **npm 的 peer 安装摩擦**——把本包独立地用普通 `npm install` 安装会因 0.4
+  传递 peer 冲突报 `ERESOLVE`。绕过它的办法：`npm install --force`；把全树
+  devDependencies 升级；或装进一个「宿主 profile 的 `node_modules` 已提供
+  `@deepseek-ai/*` peer」的显式策划闭包——这是预期的部署形态，集成测试也
+  是这么装的。`--legacy-peer-deps` 不是可用的 workaround：它不装 peer，
+  全新 clone 后跑 `npm test` 会报 `ERR_MODULE_NOT_FOUND`。
 - **Fork 前缀等待有界，不是无限**——DSH 0.4 continuation fork 最多等 5 s
   让父会话存到 `endSeq`；一直存不到则以
   `SESSION_FORK_PREFIX_NOT_PERSISTED` 使 fork 失败，不阻塞。
