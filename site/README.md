@@ -1,6 +1,6 @@
 # LucyOS 站点（site/）
 
-这是 LucyOS 子域站点 `https://lucyos.greatwhiteshark.com` 的源代码，基于 [VitePress](https://vitepress.dev) 1.x，全站双语（英文为默认语言，`/zh/` 为中文镜像）。站点与开源包同仓版本化：本目录位于 `greatwhitesharklab/dsh-plugin-lucyos` 仓库的 `site/` 下。
+这是 LucyOS 子域站点 `https://lucyos.greatwhitesharklab.com` 的源代码，基于 [VitePress](https://vitepress.dev) 1.x，全站双语（英文为默认语言，`/zh/` 为中文镜像）。站点与开源包同仓版本化：本目录位于 `greatwhitesharklab/dsh-plugin-lucyos` 仓库的 `site/` 下。
 
 ## 目录结构
 
@@ -59,14 +59,14 @@ npm run docs:preview   # 预览构建产物
 | Build command | `npm run docs:build` |
 | Output directory | `.vitepress/dist` |
 | 环境变量 | `NODE_VERSION=22` |
-| 自定义域 | `lucyos.greatwhiteshark.com`（在 CF Pages 面板 → Custom domains 绑定） |
+| 自定义域 | `lucyos.greatwhitesharklab.com`（在 CF Pages 面板 → Custom domains 绑定） |
 
 说明：
 
 - Root directory 设为 `site` 后，Build command 与 Output directory 都相对于 `site/` 解析；VitePress 默认输出目录是 `.vitepress/dist`。
 - `NODE_VERSION=22` 按 Cloudflare Pages 构建环境设置。仓库根 `package.json` 的 `packageManager` 是 `pnpm@11.28.5`，Cloudflare Pages 的 corepack 会使用 pnpm 11，需要 Node ≥22.13；设置成 Node 20 会因缺少 `node:sqlite` 导致构建失败（`ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite`）。`site/.nvmrc` 也同步为 `22`，本地开发建议使用 Node 22+（与仓库根 `engines` 要求一致）。
 - Cloudflare Pages 会用 pnpm 11.28.5 安装 `site/` 的依赖（来自仓库根 `packageManager`）；pnpm 11 默认不执行依赖的 build scripts，`site/pnpm-workspace.yaml` 里已用 `allowBuilds` 允许 `esbuild`（pnpm 11 起 `onlyBuiltDependencies` 已移除，`package.json` 的 `pnpm` 字段不再读取），否则 `pnpm install` 会因 `[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: esbuild@0.21.5` 失败。
-- 自定义域 `lucyos.greatwhiteshark.com` 在 Cloudflare Pages 面板的 **Custom domains** 中绑定；若域名托管在 Cloudflare DNS，面板会自动创建对应 DNS 记录并签发/续期 TLS 证书。**不要在仓库里放 `CNAME` 文件**。
+- 自定义域 `lucyos.greatwhitesharklab.com` 在 Cloudflare Pages 面板的 **Custom domains** 中绑定；若域名托管在 Cloudflare DNS，面板会自动创建对应 DNS 记录并签发/续期 TLS 证书。**不要在仓库里放 `CNAME` 文件**。
 - **PR preview**：Cloudflare Pages 对非 production 分支的 PR 自动生成 Preview 部署；无需额外配置。
 - 不包含统计、联系表单或其它项目内容。
 
@@ -74,7 +74,7 @@ npm run docs:preview   # 预览构建产物
 
 1. Workers & Pages → Create → Pages → Connect to Git，选择 `greatwhitesharklab/dsh-plugin-lucyos`。
 2. 按上表填写 production branch、Root directory、Build command、Output directory，并添加环境变量 `NODE_VERSION=22`。
-3. 部署成功后，在项目 → Custom domains 添加 `lucyos.greatwhiteshark.com`，等待 CF DNS 自动记录与 TLS 生效。
+3. 部署成功后，在项目 → Custom domains 添加 `lucyos.greatwhitesharklab.com`，等待 CF DNS 自动记录与 TLS 生效。
 4. 如默认分支保护/构建权限需要，确认 CF Pages 的 GitHub App 对该仓库有读取权限。
 
 ## 许可
