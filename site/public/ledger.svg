@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" shape-rendering="crispEdges">
+ <defs>
+  <g id="node" stroke="#151f35" stroke-width="1.5">
+   <path fill="#95b1f1" d="M-12-9h26v19h-26z"/><path fill="white" d="M-14-11h26V8h-26z"/>
+   <path fill="#edf3ff" d="M-11-8H9V5h-20z"/><path fill="none" d="M-8-5l3 3-3 3m5 0h6"/>
+   <path fill="#151f35" d="M-3 9h6v4h-6zM-8 13H8"/>
+  </g>
+  <g id="book" stroke="#151f35" stroke-width="1.5">
+   <path fill="#194ed4" d="M49 52l31-16 31 16v8L80 76 49 60z"/><path fill="#fff" d="M80 68l31-16v8L80 76z"/>
+   <path fill="#edf3ff" d="M49 52l31-16 31 16-31 16z"/><path fill="#95b1f1" d="M56 55l31-16 4 2-31 16z"/>
+  </g>
+ </defs>
+ <path fill="#dce3ed" d="M44 79l36-18 36 18-36 18z"/>
+ <path stroke="#194ed4" stroke-dasharray="3 2" fill="none" d="M23 34v18h114V34M23 78V62h114v16M80 12v32"/>
+ <use href="#book" y="14"/><use href="#book" y="5"/><use href="#book" y="-4"/>
+ <path fill="#ffcb43" stroke="#151f35" d="M74 49l10-5 8 4-10 5z"/>
+ <use href="#node" x="23" y="24"/><use href="#node" x="137" y="24"/><use href="#node" x="23" y="86"/><use href="#node" x="137" y="86"/>
+ <path fill="#51dfa4" stroke="#151f35" d="M75 7h10v10H75z"/><path fill="none" stroke="#151f35" d="M77 12l2 2 4-4"/>
+ <path fill="#ff8557" d="M43 50h4v4h-4zm69 10h4v4h-4z"/>
+</svg>
