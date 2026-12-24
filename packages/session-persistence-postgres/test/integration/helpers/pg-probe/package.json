@@ -1,0 +1,8 @@
+{
+  "name": "dsh-pg-probe",
+  "description": "In-process probe plugin for the PostgreSQL session persistence provider's real-DSH integration test (#387); driven by PG_PROBE_* environment variables, never mounted in production",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "private": true
+}
