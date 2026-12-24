@@ -1,0 +1,14 @@
+{
+  "name": "dsh-plugin-lucyos",
+  "description": "Open-source DeepSeek Harness plugin packages maintained under the LucyOS umbrella",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "pnpm@11.28.5",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
