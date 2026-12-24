@@ -60,6 +60,8 @@ export default defineConfig({
   description:
     'An AI-native organization OS on DeepSeek Harness: roles as configuration, the ledger as the single source of truth, and human interventions as the completeness metric.',
   base: '/',
+  appearance: false,
+  head: [['link', { rel: 'icon', href: '/mark.png' }]],
   cleanUrls: true,
   srcExclude: ['README.md'],
 
@@ -82,11 +84,12 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: '首页', link: '/zh/' },
-          { text: '文档', link: '/zh/guide/overview' },
-          { text: 'GitHub', link: REPO_URL }
+          { text: '文档', link: '/zh/guide/overview' }
         ],
         sidebar: zhSidebar,
-        langMenuLabel: '切换语言',
+        sidebarMenuLabel: '文档菜单',
+        outline: { label: '本页目录' },
+        docFooter: { prev: '上一页', next: '下一页' },
         footer: {
           message: footerHtml,
           copyright: '© 2026 greatwhitesharklab'
@@ -96,11 +99,11 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: '/mark.png',
     siteTitle: 'LucyOS',
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Docs', link: '/guide/overview' },
-      { text: 'GitHub', link: REPO_URL }
+      { text: 'Docs', link: '/guide/overview' }
     ],
     sidebar: enSidebar,
     socialLinks: [{ icon: 'github', link: REPO_URL }],

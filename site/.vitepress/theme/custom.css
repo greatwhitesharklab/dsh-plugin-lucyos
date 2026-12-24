@@ -1,0 +1,521 @@
+@font-face {
+  font-family: Instrument;
+  src: url(/fonts/instrument-sans-latin-wght-normal.woff2);
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2);
+  font-weight: 500 700;
+  font-display: swap;
+}
+:root {
+  --vp-font-family-base: Instrument, system-ui, sans-serif;
+  --vp-font-family-mono: Plex, monospace;
+  --vp-c-bg: #fbf9f5;
+  --vp-c-bg-alt: #fbf9f5;
+  --vp-c-bg-soft: #f1f6ff;
+  --vp-c-text-1: #151f35;
+  --vp-c-text-2: #33405a;
+  --vp-c-text-3: #47546b;
+  --vp-c-divider: #cccbd0;
+  --vp-c-border: #bdbfc6;
+  --vp-c-gutter: #cccbd0;
+  --vp-c-brand-1: #194ed4;
+  --vp-c-brand-2: #123690;
+  --vp-c-brand-3: #194ed4;
+  --vp-c-brand-soft: #edf3ff;
+  --vp-layout-max-width: 1440px;
+  --vp-sidebar-width: 284px;
+  --vp-nav-height: 67px;
+  --vp-code-block-bg: #fbfdff;
+  --vp-code-bg: #f1f6ff;
+  --vp-button-alt-bg: white;
+  --vp-button-alt-border: #bdbfc6;
+}
+body {
+  background: var(--vp-c-bg) radial-gradient(#e6e2dc 1px, transparent 1.2px) 0
+    0/23.4px 23.4px;
+}
+:focus-visible {
+  outline: 3px solid #194ed4;
+  outline-offset: 3px;
+}
+#app .VPNavBar {
+  background: #fbf9f5 !important;
+  border-bottom: 1px solid #cccbd0;
+}
+#app .VPNavBarTitle .title {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  border: 0 !important;
+}
+#app .VPNavBarTitle .logo {
+  height: 32px;
+  border-radius: 6px;
+}
+.version,
+.locale {
+  font:
+    500 11px Plex,
+    monospace;
+  color: #194ed4;
+  border: 1px solid #95b1f1;
+  background: white;
+  border-radius: 5px;
+  padding: 4px 7px;
+  margin-left: 12px;
+  letter-spacing: 0;
+}
+.locale {
+  font-size: 13px;
+  padding: 8px 12px;
+  color: #151f35;
+  border-color: #cccbd0;
+}
+.locale:hover,
+.pager-link:hover {
+  background: #edf3ff;
+}
+#app
+  :is(
+    .VPNavBarTranslations,
+    .VPNavScreenTranslations,
+    .VPNavBarExtra,
+    .VPNavScreenAppearance
+  ) {
+  display: none !important;
+}
+#app .VPNavBarMenuLink,
+#app .VPNavBarMenuLink.active,
+.kicker,
+#app .VPLocalNav .menu,
+#app .VPSidebarItem.level-0 > .item > .text,
+#app .VPDocAsideOutline .outline-title {
+  font:
+    500 13px/1.5 Plex,
+    monospace;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+#app .VPNavBarSearch .DocSearch-Button,
+#app .VPNavBarSearch .DocSearch-Button:hover {
+  background: white;
+  border: 1px solid #cccbd0;
+}
+.kicker,
+#app .VPSidebarItem.level-0 > .item > .text {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #194ed4;
+  margin-bottom: 14px;
+}
+.kicker:before,
+#app .VPSidebarItem.level-0 > .item > .text:before,
+.VPFeature .box:before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url(/book.svg) center/contain no-repeat;
+}
+/* Home */
+#app .VPHero .name {
+  font-size: clamp(60px, 7vw, 100px);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  color: #151f35;
+}
+#app .VPHero .text {
+  text-wrap: balance;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-top: 14px;
+}
+#app .VPHero .tagline {
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 450;
+  max-width: 570px;
+}
+#app .VPHero .image-container {
+  transform: none;
+  width: 100%;
+  height: auto;
+}
+#app .VPHero .image-src {
+  position: static;
+  transform: none;
+  max-width: 94%;
+  max-height: none;
+  width: 470px;
+}
+#app .VPButton.medium {
+  border-radius: 7px;
+  padding: 2px 20px;
+}
+#app .VPFeature,
+.release {
+  background: #fff;
+  border: 1px solid #bdbfc6;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.VPFeature .box:before {
+  margin-bottom: 18px;
+  width: 24px;
+  height: 24px;
+}
+#app .VPFeature .title {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+#app .VPFeature .details {
+  font-size: 15.5px;
+  font-weight: 450;
+}
+.release {
+  max-width: 1152px;
+  margin: 24px auto 0;
+  width: calc(100% - 128px);
+  padding: 30px;
+  border-left: 4px solid #194ed4;
+  background: #f1f6ff;
+}
+.release h2 {
+  font-size: 24px;
+  font-weight: 680;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.release code {
+  font-size: 14px;
+}
+.release p {
+  margin: 8px 0 16px;
+}
+.release a {
+  color: #194ed4;
+  font-weight: 600;
+}
+#app .VPFooter {
+  display: block !important;
+  font-family: Plex, monospace;
+}
+/* Reading layout */
+@media (min-width: 960px) {
+  #app .VPSidebar {
+    background: transparent;
+    padding-right: 16px;
+    top: 67px;
+    padding-top: 36px;
+  }
+  #app .VPSidebar .curtain {
+    display: none;
+  }
+  #app .VPDoc.has-sidebar {
+    padding: 40px 32px 64px;
+  }
+  #app .VPDoc.has-sidebar > .container > .content {
+    padding: 0;
+    min-width: 0;
+    max-width: none;
+  }
+  #app .VPDoc.has-sidebar .content-container {
+    max-width: 760px;
+    margin: 0;
+  }
+  #app .VPDoc.has-sidebar .aside {
+    max-width: 208px;
+    padding-left: 0;
+    margin-left: 48px;
+  }
+  #app .VPDoc .aside-container {
+    width: 208px;
+  }
+  #app .VPDoc .aside-curtain {
+    display: none;
+  }
+}
+#app .VPSidebar .group {
+  border: none;
+  margin-bottom: 14px;
+  width: 100%;
+}
+#app .VPSidebarItem.level-0 > .item > .text {
+  font-size: 12px;
+  color: #151f35;
+  margin: 0;
+  padding: 6px 10px;
+}
+#app .VPSidebarItem .items {
+  border: 0 !important;
+  padding: 0 !important;
+}
+#app .VPSidebarItem .item {
+  padding: 0 10px;
+  border-radius: 4px;
+}
+#app .VPSidebarItem.level-0 > .item {
+  padding: 0;
+}
+#app .VPSidebarItem .text {
+  line-height: 1.45;
+  padding: 6px 0;
+}
+#app .VPSidebarItem.is-link > .item:hover,
+#app .VPSidebarItem.is-active > .item {
+  background: #edf3ff;
+}
+#app .VPSidebarItem.is-active > .item {
+  box-shadow: inset 3px 0 #194ed4;
+}
+#app .VPSidebarItem .indicator {
+  display: none;
+}
+#app .VPDocAsideOutline .content {
+  padding-left: 18px;
+}
+#app .VPDocAsideOutline .outline-title {
+  font-size: 11.5px;
+  margin-bottom: 12px;
+}
+#app .VPDocAsideOutline .outline-link {
+  font:
+    400 12.5px/1.4 Plex,
+    monospace;
+  white-space: normal;
+  margin: 10px 0;
+}
+#app .VPDocAsideOutline .outline-link.active {
+  color: #194ed4;
+}
+#app .VPDocAsideOutline .outline-marker {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  left: -4px;
+  margin-top: 6px;
+}
+.vp-doc {
+  color: #33405a;
+  font-weight: 450;
+  font-size: 16.5px;
+  overflow-wrap: anywhere;
+}
+.vp-doc :is(h1, h2, h3, strong) {
+  color: #151f35;
+  font-weight: 680;
+}
+#app .vp-doc h1 {
+  font-size: clamp(32px, 3.5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.042em;
+}
+#app .vp-doc h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 52px 0 12px;
+  border: 0;
+  padding: 0;
+}
+#app .vp-doc h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 32px 0 8px;
+}
+#app .vp-doc :is(p, li) {
+  line-height: 1.7;
+}
+#app .vp-doc p {
+  margin: 0 0 14px;
+}
+#app .vp-doc h1 + p {
+  font-size: 18.5px;
+  line-height: 1.55;
+  margin-top: 16px;
+}
+#app .vp-doc ul {
+  list-style: square;
+}
+.vp-doc li::marker {
+  color: #7597e5;
+}
+#app .vp-doc :not(pre) > code {
+  background: #f1f6ff;
+  color: #23385e;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+#app .vp-doc table {
+  background: white;
+  border: 1px solid #bdbfc6;
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  width: fit-content;
+  max-width: 100%;
+  overflow: auto;
+}
+#app .vp-doc :is(th, td) {
+  padding: 9px 12px;
+  border: 0;
+  min-width: 108px;
+  font-size: inherit;
+}
+#app .vp-doc th {
+  background: #f1f6ff;
+  font:
+    500 11.5px/1.5 Plex,
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#app .vp-doc tr:nth-child(2n) {
+  background: white;
+}
+#app .vp-doc :is(.custom-block, blockquote) {
+  background: #edf3ff;
+  border: 1px solid #cddcf8;
+  border-left: 4px solid #194ed4;
+  border-radius: 3px 9px 9px 3px;
+  padding: 11px 16px;
+  font-size: 15px;
+}
+#app .vp-doc .warning {
+  background: #fff6ee;
+  border-color: #ffd9c4;
+  border-left-color: #ff8557;
+}
+#app .vp-doc :is(.custom-block, blockquote) p:last-child {
+  margin-bottom: 0;
+}
+#app .vp-doc div[class*='language-'] {
+  border-radius: 9px;
+  border: 1px solid #cddcf8;
+  border-left: 3px solid #95b1f1;
+  margin: 20px 0;
+}
+#app .vp-doc div[class*='language-']:before {
+  content: '';
+  display: block;
+  background: #dfe8fa;
+  height: 36px;
+  border-bottom: 2px solid #151f35;
+}
+#app .vp-doc div[class*='language-'] > span.lang {
+  left: 16px;
+  right: auto;
+  top: 4px;
+  color: #151f35;
+  opacity: 1 !important;
+  text-transform: uppercase;
+  font:
+    500 12px/26px Plex,
+    monospace;
+}
+#app .vp-doc div[class*='language-'] > button.copy {
+  opacity: 1;
+  top: 3px;
+  right: 6px;
+  width: 32px;
+  height: 28px;
+  border-radius: 5px;
+  background-size: 16px;
+  background-color: white;
+}
+#app .vp-doc div[class*='language-'] pre {
+  padding: 14px 0;
+}
+#app .vp-doc div[class*='language-'] code {
+  font:
+    400 13.5px/1.65 Plex,
+    monospace;
+  padding: 0 18px;
+}
+@media (max-width: 959px) {
+  :root {
+    --vp-nav-height: 60px;
+  }
+  #app .VPHero .kicker {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  #app .VPHero .image {
+    display: none;
+  }
+  #app .VPHero .name,
+  #app .VPHero .main {
+    text-align: left;
+    margin: 0;
+  }
+  #app .VPHero .actions {
+    justify-content: flex-start;
+  }
+  .release {
+    width: calc(100% - 48px);
+    padding: 20px;
+  }
+  #app .VPNavBarTitle .title {
+    font-size: 19px;
+  }
+  #app .VPNavBar .wrapper {
+    padding: 0 16px;
+  }
+  #app .VPNavBarTitle .logo {
+    height: 26px;
+    margin-right: 5px;
+  }
+  .locale {
+    margin-left: 5px;
+    padding: 6px;
+  }
+  .version {
+    margin-left: 6px;
+    font-size: 10px;
+    padding: 3px;
+  }
+  #app .VPDoc.has-sidebar {
+    padding: 32px 16px;
+  }
+}
+@media (max-width: 359px) {
+  .version {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+#app .VPSidebarItem.is-active > .item .text {
+  color: #194ed4;
+  font-weight: 600;
+}
+#app .VPNavBarMenuLink[href$='/guide/overview']:is([href]) {
+  font-weight: 500;
+}
+#app .VPNavBar.has-sidebar .VPNavBarMenuLink[href$='/guide/overview'] {
+  color: #194ed4;
+}
+@media (max-width: 767px) {
+  #app .VPNavBarSearch .DocSearch-Button {
+    background: none;
+    border: 0;
+    width: 36px;
+    height: 36px;
+  }
+}

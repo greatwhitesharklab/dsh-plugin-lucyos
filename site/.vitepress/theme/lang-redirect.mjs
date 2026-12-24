@@ -142,7 +142,8 @@ export function initLangRedirect(options = {}) {
 
         const from = stripBase(window.location.pathname, base)
         const to = stripBase(url.pathname, base)
-        if (isZhPath(from) === isZhPath(to)) return
+        // VitePress may already have pushed the destination into history.
+        if (!anchor.classList.contains('locale') && isZhPath(from) === isZhPath(to)) return
 
         writeChoice(isZhPath(to) ? 'zh' : 'en')
       },
