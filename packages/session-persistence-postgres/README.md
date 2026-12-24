@@ -162,13 +162,13 @@ automates any part of it.
 ```bash
 # run the suites; with no PostgreSQL available the server-backed tests skip
 # with instructions instead of failing
-npm --prefix packages/lucyos-session-persistence-postgres test
+npm --prefix packages/session-persistence-postgres test
 
 # provision a disposable PostgreSQL, run the suites against it, then clean up
-npm --prefix packages/lucyos-session-persistence-postgres run provision:pg
+npm --prefix packages/session-persistence-postgres run provision:pg
 
 # optional real-DSH isolated integration (needs the dsh CLI + docker)
-npm --prefix packages/lucyos-session-persistence-postgres run test:integration
+npm --prefix packages/session-persistence-postgres run test:integration
 ```
 
 `scripts/provision-pg.sh` resolves a test database in order: an exported

@@ -2,7 +2,7 @@
  * Real-DSH process integration for the PostgreSQL session persistence provider
  * (#387). One command:
  *
- *   npm --prefix packages/lucyos-session-persistence-postgres run test:integration
+ *   npm --prefix packages/session-persistence-postgres run test:integration
  *
  * What it does, entirely inside temporary directories (never touches the real
  * ~/.dsh, ~/.lucyos, or any live profile):

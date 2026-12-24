@@ -142,13 +142,13 @@ scanIntervalMs, maxInlineSyncSessions, inlineSyncBudgetMs}`（默认：`true`、
 
 ```bash
 # 跑测试套件；没有可用 PostgreSQL 时依赖服务器的测试会带指引跳过而不是失败
-npm --prefix packages/lucyos-session-persistence-postgres test
+npm --prefix packages/session-persistence-postgres test
 
 # 配一次性 PostgreSQL、对其跑套件、随后清理
-npm --prefix packages/lucyos-session-persistence-postgres run provision:pg
+npm --prefix packages/session-persistence-postgres run provision:pg
 
 # 可选：真实 DSH 隔离集成（需要 dsh CLI + docker）
-npm --prefix packages/lucyos-session-persistence-postgres run test:integration
+npm --prefix packages/session-persistence-postgres run test:integration
 ```
 
 `scripts/provision-pg.sh` 按顺序解析测试库：已导出的

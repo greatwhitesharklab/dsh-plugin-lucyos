@@ -13,9 +13,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/greatwhitesharklab/dsh-plugin-lucyos.git",
-    "directory": "packages/lucyos-session-persistence-postgres"
+    "directory": "packages/session-persistence-postgres"
   },
-  "homepage": "https://github.com/greatwhitesharklab/dsh-plugin-lucyos/tree/main/packages/lucyos-session-persistence-postgres#readme",
+  "homepage": "https://github.com/greatwhitesharklab/dsh-plugin-lucyos/tree/main/packages/session-persistence-postgres#readme",
   "bugs": "https://github.com/greatwhitesharklab/dsh-plugin-lucyos/issues",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
